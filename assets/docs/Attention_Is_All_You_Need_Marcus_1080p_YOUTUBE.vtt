@@ -1,0 +1,313 @@
+WEBVTT
+
+00:00:07.050 --> 00:00:15.700
+In 2017, artificial intelligence struggled with one simple challenge: how can a computer keep track of ideas across a long page?
+
+00:00:15.800 --> 00:00:23.658
+Imagine reading a long contract, and by the final paragraph you have completely forgotten what happened back on page one.
+
+00:00:23.758 --> 00:00:32.242
+Before 2017, leading language models read text strictly one single word at a time, starting at the left and stepping forward.
+
+00:00:32.342 --> 00:00:41.158
+Eight researchers at Google Brain wanted faster, sharper language translation, so they examined why older reading systems hit two major walls.
+
+00:00:41.258 --> 00:00:49.938
+Wall one was speed. Because word ten could not be processed until word nine finished, powerful computer chips mostly sat waiting.
+
+00:00:50.258 --> 00:00:59.538
+Look at that contrast on screen: older reading queues lock every chip waiting in single file, while a parallel table lets every word enter immediately.
+
+00:00:59.858 --> 00:01:09.438
+Wall two was fading memory. Passing meaning down a long chain of words acted like a game of telephone, losing early clues.
+
+00:01:09.550 --> 00:01:16.367
+Think of trying to summarize a complex book while looking through a tiny sliding pinhole that reveals only one word.
+
+00:01:16.467 --> 00:01:24.450
+So the team faced a clear problem: read an entire passage fast while remembering how distant words connect to each other.
+
+00:01:24.550 --> 00:01:32.242
+Solving both problems meant replacing that slow, single-file assembly line with a way for every word to read the room together.
+
+00:01:32.342 --> 00:01:41.117
+They called their new design the Transformer, in a landmark paper titled Attention Is All You Need. Here is the plain solution.
+
+00:01:44.217 --> 00:01:52.909
+Before writing a single equation, let us understand the Transformer's big idea completely in plain English, using zero math at all.
+
+00:01:53.009 --> 00:02:00.325
+Instead of squinting through a keyhole one word at a time, the Transformer lays the entire sentence flat on one open table.
+
+00:02:00.425 --> 00:02:09.992
+First, the model chops text into bite-sized pieces called tokens: common words, parts of rare words, and even individual punctuation marks.
+
+00:02:10.092 --> 00:02:19.367
+Wait: does punctuation matter? Yes! Commas, periods, and question marks become real tokens signaling pauses, clause breaks, and shifts in tone.
+
+00:02:19.467 --> 00:02:28.200
+Compare let us eat, comma, Grandma, with no comma at all. One tiny punctuation token changes who stays safe at dinner!
+
+00:02:28.300 --> 00:02:36.784
+Why do people say punctuation adds no extra complication? Because every word token and punctuation token runs through the layer uniformly.
+
+00:02:36.884 --> 00:02:44.784
+Now look closely at how a Transformer layer works: each token travels up its own lane while checking the whole sentence simultaneously.
+
+00:02:44.884 --> 00:02:52.950
+Every token in your prompt enters the layer together in parallel, so every word instantly sees every other word across the table.
+
+00:02:53.050 --> 00:03:02.159
+One helpful distinction: reading your prompt happens all at once in parallel; writing a brand-new reply adds one token per pass.
+
+00:03:02.259 --> 00:03:10.359
+Look at this famous sentence: The horse did not cross the street because it was too tired. What does it mean?
+
+00:03:10.679 --> 00:03:18.879
+Your brain solves this instantly. By checking tired, you know it points straight back to horse, rather than the closer word street.
+
+00:03:19.199 --> 00:03:27.119
+Watch that spotlight leap right across the table from it, skipping over the closer word street, and locking brightly straight onto horse.
+
+00:03:27.439 --> 00:03:36.019
+Change one final word to wide—because it was too wide—and suddenly it switches allegiance completely and points directly to the street.
+
+00:03:36.134 --> 00:03:45.534
+To teach a machine that instinct, every Transformer layer runs three clean jobs: pack clues, measure relevance, and blend updated meaning.
+
+00:03:45.634 --> 00:03:54.284
+Now that you see the open-table solution in plain English, let us explore why numbers enter the picture—and what every step accomplishes.
+
+00:03:57.384 --> 00:04:06.242
+Why do we turn tokens into numbers at all? Because computer hardware only performs arithmetic; it cannot compare raw letters on a page.
+
+00:04:06.342 --> 00:04:14.409
+Think of rating a movie on two simple traits: how funny it is, and how exciting. We score tokens the same way.
+
+00:04:14.509 --> 00:04:23.829
+Suppose we track four simple traits: living creature, gets tired, paved object, and sentence break. Each token gets its own four-number card.
+
+00:04:24.149 --> 00:04:32.729
+Mathematicians call that neat ordered list of scorecard numbers a vector, and AI researchers call a word's stored vector an embedding.
+
+00:04:33.049 --> 00:04:42.149
+Notice the neat outcome: words with matching habits live in the same number neighborhood. Horse sits near creature, far away from paved road.
+
+00:04:42.259 --> 00:04:50.576
+Here is what that outcome gives us: instead of guessing from alphabetical spelling, every layer now compares real underlying traits instantly.
+
+00:04:50.676 --> 00:04:58.701
+Now hold on. If every token sits on an open table at once, how do we separate dog bites man from man bites dog?
+
+00:04:58.801 --> 00:05:07.617
+Without word order, a paragraph collapses into a scrambled bag of puzzle tiles where completely opposite meanings look identical to the computer.
+
+00:05:07.717 --> 00:05:16.409
+Older models knew order naturally because they read one word after another. Since Transformers read together, every token receives a seat stamp.
+
+00:05:16.509 --> 00:05:25.284
+Wait: why not simply stamp raw seat numbers like one, two, three, up to ten thousand? Big numbers would drown out meaning!
+
+00:05:25.384 --> 00:05:34.117
+So Google stamps a gentle, repeating wave pattern—small numbers always staying cleanly between minus one and plus one—for every seat.
+
+00:05:34.217 --> 00:05:42.909
+Look where we stand: every token now holds a clean scorecard stamped with its seat. Next comes the famous attention math itself.
+
+00:05:46.009 --> 00:05:55.284
+Now for the centerpiece of Google's paper. How does math actually decide which tokens deserve focus—and why does every calculation exist?
+
+00:05:55.384 --> 00:06:03.951
+Before crunching a single number, notice that each token creates three custom cards: a Query, a Key, and a Value.
+
+00:06:04.051 --> 00:06:12.242
+Picture walking into a workshop. Your Query is the tool you need; the Key is the drawer label; Value is the tool inside.
+
+00:06:12.342 --> 00:06:20.617
+Let us plug tiny, easy numbers into our sentence: The horse did not cross the street because it was too tired.
+
+00:06:20.717 --> 00:06:29.367
+Google's entire attention formula runs just four simple steps: measure the match, balance the scores, budget one hundred percent, then blend.
+
+00:06:29.467 --> 00:06:38.659
+Step one asks how well two cards match. We simply pair up matching positions from Query and Key, multiply each pair, and add.
+
+00:06:38.759 --> 00:06:47.379
+Test it against horse: two times three is six, plus one times one is one, plus zeros, making a total of seven.
+
+00:06:47.699 --> 00:06:55.979
+Now test it against street: two times zero is zero, plus one times one, plus zero times three, totaling just one.
+
+00:06:56.092 --> 00:07:05.617
+Why do we multiply pairs and add? Because shared strengths amplify while mismatches vanish. Mathematicians call that one number a dot product.
+
+00:07:05.717 --> 00:07:14.326
+Step two divides every match score by two—the square root of four traits—turning seven and one into three point five and point five.
+
+00:07:14.426 --> 00:07:23.367
+Why divide at all? When models track hundreds of traits, raw totals explode, forcing percentages extreme and completely freezing how the model learns.
+
+00:07:23.467 --> 00:07:32.534
+Step three, called Softmax, converts balanced scores into a strict one hundred percent attention budget. Think of splitting ten spotlight coins among neighbors.
+
+00:07:32.634 --> 00:07:40.834
+Our balanced three point five and zero point five turn cleanly into ninety-five percent focus on horse and five percent on street.
+
+00:07:41.154 --> 00:07:50.014
+Look how cleanly that one hundred percent budget settles: ninety-five percent shines straight on horse, leaving only a tiny five percent whisper on street.
+
+00:07:50.334 --> 00:07:59.794
+Finally, step four blends meanings using that budget: multiply horse's Value by ninety-five percent, add five percent of street's Value together.
+
+00:08:00.114 --> 00:08:09.454
+Look at what that final outcome actually achieves: the blank pronoun it absorbs horse's traits and now genuinely means the tired horse.
+
+00:08:09.551 --> 00:08:18.992
+Pause and appreciate that: match, balance, budget, and blend. Four simple operations just solved long-range memory without slow sequential waiting.
+
+00:08:22.093 --> 00:08:30.868
+Knowing who it refers to is useful, yet every real sentence tracks grammar, action, punctuation pauses, and tone at the exact same moment.
+
+00:08:30.968 --> 00:08:39.660
+With just one spotlight, competing clues average together into a blurry compromise. That is why Google built multi-head attention.
+
+00:08:39.760 --> 00:08:48.868
+Instead of one calculator, the model runs eight parallel spotlights side by side: tracking subjects, linking pronouns, reading punctuation, and catching negation.
+
+00:08:48.968 --> 00:08:57.701
+All eight spotlights finish together, stitch their discoveries side by side, and mix smoothly back into each token's lane with clear enriched meaning.
+
+00:08:57.801 --> 00:09:06.493
+Next notice this curved bypass arrow around every sub-step. Called a residual shortcut, it keeps the original word safe under new context.
+
+00:09:06.593 --> 00:09:15.701
+Right after every shortcut merge, normalization auto-levels all scorecard numbers—just like balancing audio volume—so deep layers stay calm and stable.
+
+00:09:15.801 --> 00:09:24.326
+Now comes a brilliant puzzle students always ask: when training a writing model, how can it process an entire sentence in parallel?
+
+00:09:24.426 --> 00:09:32.951
+Wait: if every token is on the table simultaneously, why doesn't word one peek at word five, spoiling the honest writing rule?
+
+00:09:33.051 --> 00:09:42.711
+First, what is a triangular staircase? Picture a simple four-by-four checkerboard grid listing our first four words down the rows and across the columns.
+
+00:09:43.031 --> 00:09:52.451
+Row one, The, can only look at one square. Row two, horse, sees two squares. Row three sees three, and row four sees all four.
+
+00:09:52.771 --> 00:10:01.431
+Step back and trace that one, two, three, four edge: it literally climbs like a staircase cutting a triangle, locking every future square red!
+
+00:10:01.751 --> 00:10:10.611
+Here is how Google solves both at once: compute the full match grid in parallel, then drop a lower-triangular staircase privacy mask across it.
+
+00:10:10.931 --> 00:10:20.331
+In the exact same parallel instant, early word one sees only word one; word two sees one and two; future cells lock cleanly.
+
+00:10:20.426 --> 00:10:30.076
+Look at that payoff: hardware computes ten or ten thousand next-word quizzes simultaneously in one pass, while every single row obeys strict chronological honesty.
+
+00:10:30.176 --> 00:10:39.243
+Notice also what the 2017 paper originally built: an encoder tower on the left to read input, and masked decoder tower to write.
+
+00:10:39.343 --> 00:10:47.826
+Wait: once reading and writing fused into one unified stream for modern chatbots, engineers kept mostly that masked right-hand tower by itself.
+
+00:10:47.926 --> 00:10:56.910
+Now let us step inside a real modern AI model and trace a single prompt flying from bottom to top through stacked Transformer layers.
+
+00:11:00.010 --> 00:11:08.910
+You now understand one Transformer block. How do today's flagship AI models combine dozens of those layers to answer complex questions and write?
+
+00:11:09.010 --> 00:11:18.770
+Before stepping inside a stacked model, what actually is a neural network? Think of stacked floors of simple adjustable math dials called weights.
+
+00:11:19.090 --> 00:11:27.610
+Token numbers enter the bottom floor, multiply through those tuned dials, and blend into sharper clues before climbing upward to the next floor.
+
+00:11:27.930 --> 00:11:36.670
+During training on billions of pages, the computer gently nudges millions of dials until accurate answers rise reliably out of the top floor.
+
+00:11:36.760 --> 00:11:46.452
+First, every model like Gemini, ChatGPT, or Claude stacks anywhere from thirty to over one hundred identical Transformer layers vertically in a tower.
+
+00:11:46.552 --> 00:11:55.660
+Inside every single layer sits a strict two-beat rhythm. Beat one: talk across the table with attention. Beat two: think privately in your lane.
+
+00:11:55.760 --> 00:12:04.702
+Notice something remarkable about Beat two: this thinking sub-layer holds most of the AI's stored world memory—like historical facts, idioms, and logic.
+
+00:12:04.802 --> 00:12:13.952
+Many newer giant models upgrade Beat two with Mixture of Experts, routing each token only to its two most helpful specialist sub-networks.
+
+00:12:14.052 --> 00:12:23.392
+Now watch two completely different prompts travel live through a modern neural network. First, notice the wide open table along the bottom floor.
+
+00:12:23.712 --> 00:12:33.072
+Prompt one lands on the table: The horse did not cross the street because it was too tired. Every word and period become glowing tiles.
+
+00:12:33.392 --> 00:12:42.752
+All twelve lanes climb together in parallel! At each floor, Beat one flashes horizontal attention beams, then Beat two runs private neural network dials.
+
+00:12:43.072 --> 00:12:52.752
+Now watch prompt two land on that exact same table: Summarize this contract in three bullets. Words and punctuation split smoothly into parallel lanes.
+
+00:12:53.072 --> 00:13:02.972
+Lower floors check phrasing, middle floors connect contract facts, and top floors plan three crisp bullets, proving one universal neural network handles any prompt!
+
+00:13:03.292 --> 00:13:12.712
+Watch what happens as your prompt climbs from layer one to layer eighty. Early layers handle raw grammar, punctuation boundaries, and word pairings.
+
+00:13:13.032 --> 00:13:21.832
+In the middle layers, spotlights link pronouns across whole pages, untangle cause and effect, and connect distant paragraphs back to early facts.
+
+00:13:22.152 --> 00:13:31.012
+Finally, the highest layers reason about user intent, subtle tone, logical contradictions, and exact formatting—preparing a clear, thoughtful next token.
+
+00:13:31.093 --> 00:13:39.535
+How does that top lane pick an actual word? It matches its final vector against the dictionary and assigns probabilities to every candidate.
+
+00:13:39.635 --> 00:13:47.993
+Wait: if the model adds one token at a time to reply, why doesn't generating a long paragraph re-read everything from scratch?
+
+00:13:48.093 --> 00:13:56.868
+Because the model uses a memory bank called the KV Cache. As tokens climb during parallel reading, their Keys and Values get saved.
+
+00:13:56.968 --> 00:14:05.660
+Notice how clever that is: because the staircase mask forbade early tokens from seeing later tokens, their saved memories never go stale!
+
+00:14:05.760 --> 00:14:14.660
+And that generation loop simply repeats—climb, check KV Cache, pick next token, append—until the model emits a special Stop token.
+
+00:14:14.760 --> 00:14:22.243
+Think about context windows you hear about in the news—one hundred thousand or one million tokens. That simply means a bigger table.
+
+00:14:22.343 --> 00:14:30.993
+Wait: what about newer reasoning models that think before answering? They simply spend extra token-generation turns thinking inside their own scratchpad.
+
+00:14:31.093 --> 00:14:39.785
+And remarkably, researchers soon realized this stacked attention engine didn't even care whether those scorecards came from English words at all.
+
+00:14:42.885 --> 00:14:51.105
+Take any photograph and slice it into a neat grid of tiny square tiles. Each tile turns into a scorecard just like a word.
+
+00:14:51.425 --> 00:15:00.945
+The same works for audio slices, video frames, spreadsheets, and medical scans—laying text, sight, and sound side by side on one unified table.
+
+00:15:01.052 --> 00:15:09.785
+Look at how fast engineering caught up too: hardware shortcuts like Flash Attention speed up those same exact calculations without altering a single answer.
+
+00:15:09.885 --> 00:15:17.243
+Let us step back and connect the entire arc from our opening problem statement to the modern tools you use every day.
+
+00:15:17.343 --> 00:15:27.243
+Remember the four engineering guardrails too: eight parallel spotlights, express shortcuts keeping words intact, staircase masking preventing peeks, and cached fast generation.
+
+00:15:27.343 --> 00:15:35.993
+Notice there is zero mystery left behind the screen: no magic rules, just thoughtful parallel comparisons deciding what matters and blending shared meaning.
+
+00:15:36.093 --> 00:15:45.327
+Whenever someone mentions vectors, attention heads, context windows, or Transformer layers, you now hold a crystal-clear picture of how—and why—they work.
+
+00:15:45.427 --> 00:15:53.160
+Thank you for joining me in the seminar room today. Take your time exploring the diagrams, and enjoy reviewing the lecture.

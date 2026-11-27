@@ -1,31 +1,52 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:09.950
-Here is the centerpiece formula from page four: Attention of Q, K, V equals softmax of Q K-transpose over square root of d-k, times V.
+00:00:03.050 --> 00:00:12.325
+Now for the centerpiece of Google's paper. How does math actually decide which tokens deserve focus—and why does every calculation exist?
 
-00:00:10.250 --> 00:00:20.050
-It looks intimidating, so let's break it into four easy steps using tiny numbers any high school senior can do mentally.
+00:00:12.425 --> 00:00:20.992
+Before crunching a single number, notice that each token creates three custom cards: a Query, a Key, and a Value.
 
-00:00:20.350 --> 00:00:30.150
-Step one is Q times K-transpose—that is just the dot product! Multiply matching pairs and add them up to measure similarity.
+00:00:21.092 --> 00:00:29.283
+Picture walking into a workshop. Your Query is the tool you need; the Key is the drawer label; Value is the tool inside.
 
-00:00:30.450 --> 00:00:40.250
-Suppose the word it has Query [2, 1] and animal has Key [3, 1]: two times three plus one times one equals seven!
+00:00:29.383 --> 00:00:37.658
+Let us plug tiny, easy numbers into our sentence: The horse did not cross the street because it was too tired.
 
-00:00:40.550 --> 00:00:50.350
-Meanwhile, street has Key [0, 1], giving a tiny score of one. High dot product means strong alignment; low means ignore.
+00:00:37.758 --> 00:00:46.408
+Google's entire attention formula runs just four simple steps: measure the match, balance the scores, budget one hundred percent, then blend.
 
-00:00:50.650 --> 00:01:00.450
-Step two: divide by the square root of d-k, the vector length. Here d-k is 4, so we divide our scores by two.
+00:00:46.508 --> 00:00:55.700
+Step one asks how well two cards match. We simply pair up matching positions from Query and Key, multiply each pair, and add.
 
-00:01:00.750 --> 00:01:10.550
-Why divide? With huge vectors, raw dot products explode, making gradients vanish—dividing by square root of d-k keeps numbers calm.
+00:00:55.800 --> 00:01:04.420
+Test it against horse: two times three is six, plus one times one is one, plus zeros, making a total of seven.
 
-00:01:10.850 --> 00:01:20.650
-Step three is Softmax! It raises e to each score and divides by the total, turning scores into clean percentages adding to 100 percent.
+00:01:04.740 --> 00:01:13.020
+Now test it against street: two times zero is zero, plus one times one, plus zero times three, totaling just one.
 
-00:01:20.950 --> 00:01:30.750
-Step four: multiply each word's Value vector by its percentage weight and add them up—mostly animal, plus a hint of tired!
+00:01:13.133 --> 00:01:22.658
+Why do we multiply pairs and add? Because shared strengths amplify while mismatches vanish. Mathematicians call that one number a dot product.
 
-00:01:31.050 --> 00:01:40.850
-That single weighted blend transforms the generic word it into a context-rich representation meaning the tired animal!
+00:01:22.758 --> 00:01:31.367
+Step two divides every match score by two—the square root of four traits—turning seven and one into three point five and point five.
+
+00:01:31.467 --> 00:01:40.408
+Why divide at all? When models track hundreds of traits, raw totals explode, forcing percentages extreme and completely freezing how the model learns.
+
+00:01:40.508 --> 00:01:49.575
+Step three, called Softmax, converts balanced scores into a strict one hundred percent attention budget. Think of splitting ten spotlight coins among neighbors.
+
+00:01:49.675 --> 00:01:57.875
+Our balanced three point five and zero point five turn cleanly into ninety-five percent focus on horse and five percent on street.
+
+00:01:58.195 --> 00:02:07.055
+Look how cleanly that one hundred percent budget settles: ninety-five percent shines straight on horse, leaving only a tiny five percent whisper on street.
+
+00:02:07.375 --> 00:02:16.835
+Finally, step four blends meanings using that budget: multiply horse's Value by ninety-five percent, add five percent of street's Value together.
+
+00:02:17.155 --> 00:02:26.495
+Look at what that final outcome actually achieves: the blank pronoun it absorbs horse's traits and now genuinely means the tired horse.
+
+00:02:26.592 --> 00:02:36.033
+Pause and appreciate that: match, balance, budget, and blend. Four simple operations just solved long-range memory without slow sequential waiting.

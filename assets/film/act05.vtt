@@ -1,31 +1,52 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:09.950
-What if one single attention spotlight isn't enough? A sentence carries grammar, meaning, tone, and cause-and-effect all at the exact same time.
+00:00:03.050 --> 00:00:11.825
+Knowing who it refers to is useful, yet every real sentence tracks grammar, action, punctuation pauses, and tone at the exact same moment.
 
-00:00:10.250 --> 00:00:20.050
-That is why Google invented Multi-Head Attention: instead of one calculator, they run eight attention heads side by side in parallel!
+00:00:11.925 --> 00:00:20.617
+With just one spotlight, competing clues average together into a blurry compromise. That is why Google built multi-head attention.
 
-00:00:20.350 --> 00:00:30.150
-Head one tracks verbs to subjects, head two links pronouns like it to animal, and head three connects adjectives to nouns.
+00:00:20.717 --> 00:00:29.825
+Instead of one calculator, the model runs eight parallel spotlights side by side: tracking subjects, linking pronouns, reading punctuation, and catching negation.
 
-00:00:30.450 --> 00:00:40.250
-Next, we glue all eight heads back together and pass them through a standard Feed-Forward neural network to polish each word.
+00:00:29.925 --> 00:00:38.658
+All eight spotlights finish together, stitch their discoveries side by side, and mix smoothly back into each token's lane with clear enriched meaning.
 
-00:00:40.550 --> 00:00:50.350
-Notice the curved bypass arrows called Residual Connections—they act like express highway lanes so original word meanings never get lost.
+00:00:38.758 --> 00:00:47.450
+Next notice this curved bypass arrow around every sub-step. Called a residual shortcut, it keeps the original word safe under new context.
 
-00:00:50.650 --> 00:01:00.450
-Layer Normalization then rescales every vector cleanly after each step, keeping hundreds of stacked layers stable during training.
+00:00:47.550 --> 00:00:56.658
+Right after every shortcut merge, normalization auto-levels all scorecard numbers—just like balancing audio volume—so deep layers stay calm and stable.
 
-00:01:00.750 --> 00:01:10.550
-Google's original paper stacked six Encoder blocks on the left to read the input, and six Decoder blocks on the right to write.
+00:00:56.758 --> 00:01:05.283
+Now comes a brilliant puzzle students always ask: when training a writing model, how can it process an entire sentence in parallel?
 
-00:01:10.850 --> 00:01:20.650
-Inside the Decoder sits one clever trick called Masked Attention—we set future attention scores to negative infinity before Softmax!
+00:01:05.383 --> 00:01:13.908
+Wait: if every token is on the table simultaneously, why doesn't word one peek at word five, spoiling the honest writing rule?
 
-00:01:20.950 --> 00:01:30.750
-Because e to the negative infinity equals zero, the AI cannot cheat by peeking ahead at future words while practicing next-word prediction.
+00:01:14.008 --> 00:01:23.668
+First, what is a triangular staircase? Picture a simple four-by-four checkerboard grid listing our first four words down the rows and across the columns.
 
-00:01:31.050 --> 00:01:40.850
-Put all of those clean high school operations together, stack them deep, and you get the exact engine powering modern AI!
+00:01:23.988 --> 00:01:33.408
+Row one, The, can only look at one square. Row two, horse, sees two squares. Row three sees three, and row four sees all four.
+
+00:01:33.728 --> 00:01:42.388
+Step back and trace that one, two, three, four edge: it literally climbs like a staircase cutting a triangle, locking every future square red!
+
+00:01:42.708 --> 00:01:51.568
+Here is how Google solves both at once: compute the full match grid in parallel, then drop a lower-triangular staircase privacy mask across it.
+
+00:01:51.888 --> 00:02:01.288
+In the exact same parallel instant, early word one sees only word one; word two sees one and two; future cells lock cleanly.
+
+00:02:01.383 --> 00:02:11.033
+Look at that payoff: hardware computes ten or ten thousand next-word quizzes simultaneously in one pass, while every single row obeys strict chronological honesty.
+
+00:02:11.133 --> 00:02:20.200
+Notice also what the 2017 paper originally built: an encoder tower on the left to read input, and masked decoder tower to write.
+
+00:02:20.300 --> 00:02:28.783
+Wait: once reading and writing fused into one unified stream for modern chatbots, engineers kept mostly that masked right-hand tower by itself.
+
+00:02:28.883 --> 00:02:37.867
+Now let us step inside a real modern AI model and trace a single prompt flying from bottom to top through stacked Transformer layers.

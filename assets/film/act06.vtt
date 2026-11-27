@@ -1,31 +1,73 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:09.950
-When Google released Attention Is All You Need in 2017, almost nobody imagined one blueprint would unify nearly all of artificial intelligence.
+00:00:03.050 --> 00:00:11.950
+You now understand one Transformer block. How do today's flagship AI models combine dozens of those layers to answer complex questions and write?
 
-00:00:10.250 --> 00:00:20.050
-Modern chatbots like Gemini, ChatGPT, and Claude are decoder-only Transformers—the exact right-hand tower we just drew on the whiteboard!
+00:00:12.050 --> 00:00:21.810
+Before stepping inside a stacked model, what actually is a neural network? Think of stacked floors of simple adjustable math dials called weights.
 
-00:00:20.350 --> 00:00:30.150
-Every time you type a prompt, the model runs Query-Key-Value dot products across tens of thousands of tokens to predict the next word.
+00:00:22.130 --> 00:00:30.650
+Token numbers enter the bottom floor, multiply through those tuned dials, and blend into sharper clues before climbing upward to the next floor.
 
-00:00:30.450 --> 00:00:40.250
-Scaling laws showed that feeding bigger Transformer blocks more data unlocked emergent coding, algebra, reasoning, and autonomous tool use.
+00:00:30.970 --> 00:00:39.710
+During training on billions of pages, the computer gently nudges millions of dials until accurate answers rise reliably out of the top floor.
 
-00:00:40.550 --> 00:00:50.350
-Even better, Transformers didn't stop at text! Cut an image into sixteen-by-sixteen pixel patches, and each patch acts just like a word.
+00:00:39.800 --> 00:00:49.492
+First, every model like Gemini, ChatGPT, or Claude stacks anywhere from thirty to over one hundred identical Transformer layers vertically in a tower.
 
-00:00:50.650 --> 00:01:00.450
-That means Vision Transformers, audio spectrograms, DNA sequences, and video models all share the exact same Attention equation!
+00:00:49.592 --> 00:00:58.700
+Inside every single layer sits a strict two-beat rhythm. Beat one: talk across the table with attention. Beat two: think privately in your lane.
 
-00:01:00.750 --> 00:01:10.550
-When you ask a modern multimodal model like Gemini to inspect a video or write software, Attention links every pixel and token together.
+00:00:58.800 --> 00:01:07.742
+Notice something remarkable about Beat two: this thinking sub-layer holds most of the AI's stored world memory—like historical facts, idioms, and logic.
 
-00:01:10.850 --> 00:01:20.650
-Researchers added faster flash-attention kernels and mixture-of-experts layers, yet the mathematical soul remains Q K-transpose over root d-k times V.
+00:01:07.842 --> 00:01:16.992
+Many newer giant models upgrade Beat two with Mixture of Experts, routing each token only to its two most helpful specialist sub-networks.
 
-00:01:20.950 --> 00:01:30.750
-Every modern AI miracle—from writing code to generating this lecture—runs on dot products, square roots, and weighted percentages you already understand.
+00:01:17.092 --> 00:01:26.432
+Now watch two completely different prompts travel live through a modern neural network. First, notice the wide open table along the bottom floor.
 
-00:01:31.050 --> 00:01:40.850
-Thanks for joining me at the whiteboard! Press Space anytime to inspect the math formulas up close in 3D, or ask me more.
+00:01:26.752 --> 00:01:36.112
+Prompt one lands on the table: The horse did not cross the street because it was too tired. Every word and period become glowing tiles.
+
+00:01:36.432 --> 00:01:45.792
+All twelve lanes climb together in parallel! At each floor, Beat one flashes horizontal attention beams, then Beat two runs private neural network dials.
+
+00:01:46.112 --> 00:01:55.792
+Now watch prompt two land on that exact same table: Summarize this contract in three bullets. Words and punctuation split smoothly into parallel lanes.
+
+00:01:56.112 --> 00:02:06.012
+Lower floors check phrasing, middle floors connect contract facts, and top floors plan three crisp bullets, proving one universal neural network handles any prompt!
+
+00:02:06.332 --> 00:02:15.752
+Watch what happens as your prompt climbs from layer one to layer eighty. Early layers handle raw grammar, punctuation boundaries, and word pairings.
+
+00:02:16.072 --> 00:02:24.872
+In the middle layers, spotlights link pronouns across whole pages, untangle cause and effect, and connect distant paragraphs back to early facts.
+
+00:02:25.192 --> 00:02:34.052
+Finally, the highest layers reason about user intent, subtle tone, logical contradictions, and exact formatting—preparing a clear, thoughtful next token.
+
+00:02:34.133 --> 00:02:42.575
+How does that top lane pick an actual word? It matches its final vector against the dictionary and assigns probabilities to every candidate.
+
+00:02:42.675 --> 00:02:51.033
+Wait: if the model adds one token at a time to reply, why doesn't generating a long paragraph re-read everything from scratch?
+
+00:02:51.133 --> 00:02:59.908
+Because the model uses a memory bank called the KV Cache. As tokens climb during parallel reading, their Keys and Values get saved.
+
+00:03:00.008 --> 00:03:08.700
+Notice how clever that is: because the staircase mask forbade early tokens from seeing later tokens, their saved memories never go stale!
+
+00:03:08.800 --> 00:03:17.700
+And that generation loop simply repeats—climb, check KV Cache, pick next token, append—until the model emits a special Stop token.
+
+00:03:17.800 --> 00:03:25.283
+Think about context windows you hear about in the news—one hundred thousand or one million tokens. That simply means a bigger table.
+
+00:03:25.383 --> 00:03:34.033
+Wait: what about newer reasoning models that think before answering? They simply spend extra token-generation turns thinking inside their own scratchpad.
+
+00:03:34.133 --> 00:03:42.825
+And remarkably, researchers soon realized this stacked attention engine didn't even care whether those scorecards came from English words at all.

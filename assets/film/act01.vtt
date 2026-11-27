@@ -1,31 +1,34 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:09.950
-In 2017, eight researchers at Google Brain published a landmark paper with a bold title: Attention Is All You Need.
+00:00:07.050 --> 00:00:15.700
+In 2017, artificial intelligence struggled with one simple challenge: how can a computer keep track of ideas across a long page?
 
-00:00:10.250 --> 00:00:20.050
-Ashish Vaswani, Noam Shazeer, and their six teammates originally just wanted a faster way to translate languages like English to German.
+00:00:15.800 --> 00:00:23.658
+Imagine reading a long contract, and by the final paragraph you have completely forgotten what happened back on page one.
 
-00:00:20.350 --> 00:00:30.150
-Back then, AI read sentences using Recurrent Neural Networks, called RNNs, processing one single word at a time from left to right.
+00:00:23.758 --> 00:00:32.242
+Before 2017, leading language models read text strictly one single word at a time, starting at the left and stepping forward.
 
-00:00:30.450 --> 00:00:40.250
-Think of reading a mystery novel through a tiny keyhole—by chapter ten, you completely forget the clue from page one.
+00:00:32.342 --> 00:00:41.158
+Eight researchers at Google Brain wanted faster, sharper language translation, so they examined why older reading systems hit two major walls.
 
-00:00:40.550 --> 00:00:50.350
-Even improved models called LSTMs suffered from two huge bottlenecks: slow sequential speed and fading memory across long paragraphs.
+00:00:41.258 --> 00:00:49.938
+Wall one was speed. Because word ten could not be processed until word nine finished, powerful computer chips mostly sat waiting.
 
-00:00:50.650 --> 00:01:00.450
-Because word five had to wait for word four, expensive GPUs sat mostly idle instead of computing in parallel.
+00:00:50.258 --> 00:00:59.538
+Look at that contrast on screen: older reading queues lock every chip waiting in single file, while a parallel table lets every word enter immediately.
 
-00:01:00.750 --> 00:01:10.550
-The Google team asked a radical question: what if we throw away recurrence completely and connect every word directly at once?
+00:00:59.858 --> 00:01:09.438
+Wall two was fading memory. Passing meaning down a long chain of words acted like a game of telephone, losing early clues.
 
-00:01:10.850 --> 00:01:20.650
-They called this new architecture the Transformer, and it allowed every word in a sentence to look at every other word simultaneously.
+00:01:09.550 --> 00:01:16.367
+Think of trying to summarize a complex book while looking through a tiny sliding pinhole that reveals only one word.
 
-00:01:20.950 --> 00:01:30.750
-Immediately, translation accuracy jumped to world-record levels while training time dropped from weeks down to just a few days.
+00:01:16.467 --> 00:01:24.450
+So the team faced a clear problem: read an entire passage fast while remembering how distant words connect to each other.
 
-00:01:31.050 --> 00:01:40.850
-Let's walk right up to the whiteboard and unpack the exact high school math behind how this breakthrough actually works.
+00:01:24.550 --> 00:01:32.242
+Solving both problems meant replacing that slow, single-file assembly line with a way for every word to read the room together.
+
+00:01:32.342 --> 00:01:41.117
+They called their new design the Transformer, in a landmark paper titled Attention Is All You Need. Here is the plain solution.

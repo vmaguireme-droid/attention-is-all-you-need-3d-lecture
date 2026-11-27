@@ -1,31 +1,37 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:09.950
-Look at this famous sentence on the board: The animal didn't cross the street because it was too tired.
+00:00:03.050 --> 00:00:11.908
+Why do we turn tokens into numbers at all? Because computer hardware only performs arithmetic; it cannot compare raw letters on a page.
 
-00:00:10.250 --> 00:00:20.050
-As a human, you instantly know the word it refers to the animal, not the street—even though street sits closer!
+00:00:12.008 --> 00:00:20.075
+Think of rating a movie on two simple traits: how funny it is, and how exciting. We score tokens the same way.
 
-00:00:20.350 --> 00:00:30.150
-How do we teach math to discover that connection? Every word creates three vectors called Query, Key, and Value.
+00:00:20.175 --> 00:00:29.495
+Suppose we track four simple traits: living creature, gets tired, paved object, and sentence break. Each token gets its own four-number card.
 
-00:00:30.450 --> 00:00:40.250
-Think of searching YouTube or a library: your search bar question is the Query—what am I looking for right now?
+00:00:29.815 --> 00:00:38.395
+Mathematicians call that neat ordered list of scorecard numbers a vector, and AI researchers call a word's stored vector an embedding.
 
-00:00:40.550 --> 00:00:50.350
-Every book on the shelf wears a label on its spine—that is the Key, advertising what information this word holds.
+00:00:38.715 --> 00:00:47.815
+Notice the neat outcome: words with matching habits live in the same number neighborhood. Horse sits near creature, far away from paved road.
 
-00:00:50.650 --> 00:01:00.450
-And inside the book sits the actual meaning you take home once you find a match—that is the Value vector.
+00:00:47.925 --> 00:00:56.242
+Here is what that outcome gives us: instead of guessing from alphabetical spelling, every layer now compares real underlying traits instantly.
 
-00:01:00.750 --> 00:01:10.550
-To make Q, K, and V, we multiply each word vector by three learned weight matrices: W-Q, W-K, and W-V.
+00:00:56.342 --> 00:01:04.367
+Now hold on. If every token sits on an open table at once, how do we separate dog bites man from man bites dog?
 
-00:01:10.850 --> 00:01:20.650
-Don't let the word matrix scare you—it is just weighted averages adjusted automatically while the AI practices on billions of sentences.
+00:01:04.467 --> 00:01:13.283
+Without word order, a paragraph collapses into a scrambled bag of puzzle tiles where completely opposite meanings look identical to the computer.
 
-00:01:20.950 --> 00:01:30.750
-So when the word it asks its Query, it broadcasts across the whole sentence and tests how well it matches every Key.
+00:01:13.383 --> 00:01:22.075
+Older models knew order naturally because they read one word after another. Since Transformers read together, every token receives a seat stamp.
 
-00:01:31.050 --> 00:01:40.850
-Now let's plug real, super-simple high school numbers into Google's exact Attention formula and watch the math light up!
+00:01:22.175 --> 00:01:30.950
+Wait: why not simply stamp raw seat numbers like one, two, three, up to ten thousand? Big numbers would drown out meaning!
+
+00:01:31.050 --> 00:01:39.783
+So Google stamps a gentle, repeating wave pattern—small numbers always staying cleanly between minus one and plus one—for every seat.
+
+00:01:39.883 --> 00:01:48.575
+Look where we stand: every token now holds a clean scorecard stamped with its seat. Next comes the famous attention math itself.

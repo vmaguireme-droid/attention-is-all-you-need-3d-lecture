@@ -3,317 +3,584 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Attention Is All You Need — Explained for High School Seniors | Prof. Vince</title>
-  <meta
-    name="description"
-    content="Watch Prof. Vince explain the 2017 Google Transformer paper 'Attention Is All You Need' using plain high school math in a seamless 6-Act 1080p cinema lecture and interactive 3D lecture hall."
-  />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306080e'/%3E%3Crect x='5' y='7' width='22' height='14' rx='2' fill='none' stroke='%23e8be63' stroke-width='2'/%3E%3Cpath d='M9 14h14M13 11l-4 3 4 3M19 11l4 3-4 3M11 25h10' stroke='%235c9eff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="./styles.css" />
+  <title>Attention Is All You Need — Explained with Prof. Marcus</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --panel: #10182b;
+      --border: #253453;
+      --gold: #ebc065;
+      --blue: #5c9eff;
+      --green: #42d392;
+      --text: #f3f6fc;
+      --muted: #a6b4ce;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #121c33 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #080d18;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button, summary, input):focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 13, 24, 0.9);
+      padding: 18px 24px;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+      font-weight: 700;
+    }
+
+    .sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    main {
+      padding: 24px;
+    }
+
+    .player-shell {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060911;
+      border-radius: 12px;
+      border: 1px solid #1f2d49;
+    }
+
+    .transport-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    [role="toolbar"] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    [role="group"] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    [role="separator"] {
+      inline-size: 1px;
+      block-size: 26px;
+      border-inline-start: 1px solid var(--border);
+      margin: 0 4px;
+    }
+
+    button, .doc-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-block-size: 42px;
+      min-inline-size: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid #354a73;
+      background: #17233d;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    @media (pointer: coarse) {
+      button, .doc-link {
+        min-block-size: 48px;
+        min-inline-size: 48px;
+      }
+    }
+
+    @media (hover: hover) {
+      button:hover, .doc-link:hover {
+        background: #213257;
+        border-color: var(--gold);
+      }
+    }
+
+    button.primary, .doc-link.primary {
+      background: linear-gradient(135deg, #ebc065, #d4a345);
+      color: #080d18;
+      border-color: #f3cf7c;
+    }
+
+    @media (hover: hover) {
+      button.primary:hover, .doc-link.primary:hover {
+        background: linear-gradient(135deg, #f3ce7a, #dfae50);
+      }
+    }
+
+    .time-readout {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .status-line {
+      margin: 10px 0 0;
+      font-size: 0.88rem;
+      color: var(--gold);
+      min-height: 1.4em;
+    }
+
+    .download-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0c1324;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .download-copy {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .download-copy strong {
+      color: var(--text);
+    }
+
+    .download-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chapters-head {
+      margin: 26px 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .chapter-card button {
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 14px 16px;
+      min-block-size: 100px;
+      background: #111a2e;
+      border: 1px solid var(--border);
+    }
+
+    .chapter-card button[aria-current="step"] {
+      border-color: var(--gold);
+      background: #182542;
+      box-shadow: inset 0 0 0 1px rgba(235, 192, 101, 0.35);
+    }
+
+    .ch-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ch-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ch-sub {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    @media (forced-colors: active) {
+      button, .doc-link {
+        border: 1px solid ButtonText;
+        color: ButtonText;
+      }
+      button.primary, .doc-link.primary {
+        border: 2px solid Highlight;
+      }
+    }
+  </style>
 </head>
 <body>
-  <a href="#cinema" class="skip-link visually-hidden">Skip to full 10-minute whiteboard lecture</a>
+  <a href="#player-main" class="skip-link visually-hidden">Skip to lecture player</a>
 
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a href="#top" class="brand">
-        <span class="crest" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
-            <rect x="3" y="4" width="18" height="12" rx="2" />
-            <path d="M7 10h10" />
-            <circle cx="9" cy="10" r="1.4" fill="currentColor" />
-            <circle cx="15" cy="10" r="1.4" fill="currentColor" />
-            <path d="M8 20h8M12 16v4" />
-          </svg>
-        </span>
-        <span>
-          <span class="brand-eyebrow">Google 2017 • Transformer Math</span>
-          <span class="brand-name">Attention Is All You Need</span>
-        </span>
-      </a>
-
-      <nav class="nav-links" aria-label="Primary sections">
-        <a href="#cinema">6-Act Lecture</a>
-        <a href="#math-cheat-sheet">Math Cheat Sheet</a>
-        <a href="#whiteboards">6 Whiteboards</a>
-        <a href="./tour/" class="nav-cta">Walk Up to 3D Whiteboard</a>
-      </nav>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">V2 Classroom Broadcast Master • 1080p HD • Dell Pro Max GB10 Mastered</p>
+      <h1>Attention Is All You Need — With Prof. Marcus</h1>
+      <p class="sub">Zero within-Act cuts • Speech-synced whiteboard dwell starting at Entry #1 • 9 full-screen animated diagrams • Synchronized English captions.</p>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-backdrop" aria-hidden="true">
-        <div class="hero-glow-left"></div>
-        <div class="hero-glow-right"></div>
-      </div>
+  <main id="player-main" tabindex="-1">
+    <div class="wrap">
+      <section class="player-shell" aria-labelledby="player-heading">
+        <h2 id="player-heading" class="visually-hidden">Video player and transport controls</h2>
 
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow-pill">10-Minute 3D Whiteboard Lecture with Prof. Vince</p>
-          <h1 class="hero-title">Attention Is All You Need — Explained for High School Seniors</h1>
-          <p class="hero-subtitle">
-            No PhD jargon required. Join Prof. Vince at the sunlit university whiteboard to unpack the 2017 Google paper that launched modern AI—using coordinates, sine waves, dot products, square roots, and percentages you already know.
-          </p>
+        <video
+          id="lecture-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="./assets/images/thumbnail.png"
+        >
+          Your browser does not support HTML5 video playback.
+        </video>
 
-          <div class="hero-actions">
-            <a href="#cinema" class="btn-primary">Watch Full 10-Min Lecture</a>
-            <a href="./tour/" class="btn-secondary">Walk Up to the 3D Whiteboard</a>
-          </div>
-
-          <dl class="hero-stats">
-            <div>
-              <dt>Lecture Format</dt>
-              <dd>6 Seamless Acts • ~10 Minutes</dd>
-            </div>
-            <div>
-              <dt>Cinema Master</dt>
-              <dd>1080p • 48 kHz Stereo • Captions</dd>
-            </div>
-            <div>
-              <dt>3D Lecture Hall</dt>
-              <dd>Space Take-Over &amp; Formula Zoom</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="hero-visual-stack">
-          <figure class="hero-board-card">
-            <img
-              src="./assets/whiteboards/whiteboard_act04.png"
-              alt="Act 4 whiteboard showing Attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V worked out with high school numbers"
-              class="hero-board-img"
-            />
-            <figcaption class="hero-board-cap">
-              <span class="cobalt-badge">Act 04 Preview</span>
-              <span>Worked High School Math Formula</span>
-            </figcaption>
-          </figure>
-
-          <figure class="hero-prof-badge">
-            <img
-              src="./assets/images/vince_portrait.jpg"
-              alt="Prof. Vince standing beside a sunlit university whiteboard"
-              class="hero-prof-img"
-            />
-            <figcaption class="hero-prof-meta">
-              <span class="emerald-dot" aria-hidden="true"></span>
-              <span>
-                <strong>Prof. Vince</strong>
-                <small>Host • 48 kHz Lip-Synced Lecture</small>
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Unified Seamless 6-Act 1080p Cinema Player -->
-    <section id="cinema" class="section cinema-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-eyebrow">Unified Seamless 6-Act 1080p Player</p>
-            <h2 class="section-title">Watch the Full 10-Minute Lecture with Prof. Vince</h2>
-          </div>
-          <div class="download-group">
-            <a
-              id="btn-download-mp4"
-              href="./assets/film/act01.mp4"
-              download="Attention_Is_All_You_Need_Act01.mp4"
-              class="btn-outline"
-            >
-              Download Active Act MP4
-            </a>
-            <a
-              id="btn-download-vtt"
-              href="./assets/film/act01.vtt"
-              download="Attention_Is_All_You_Need_Act01.vtt"
-              class="btn-outline"
-            >
-              Active Captions (.vtt)
-            </a>
-          </div>
-        </div>
-
-        <div class="theater-frame">
-          <video
-            id="lecture-film"
-            class="theater-video"
-            controls
-            playsinline
-            preload="metadata"
-            poster="./assets/whiteboards/whiteboard_act01.png"
+        <div class="transport-row">
+          <div
+            id="transport-toolbar"
+            role="toolbar"
+            focusgroup="toolbar wrap"
+            aria-label="Lecture playback controls"
+            aria-controls="lecture-video"
           >
-            <source id="lecture-source" src="./assets/film/act01.mp4" type="video/mp4" />
-            <track
-              id="lecture-track"
-              kind="captions"
-              src="./assets/film/act01.vtt"
-              srclang="en"
-              label="English"
-              default
-            />
-            Your browser does not support HTML5 video playback.
-          </video>
-        </div>
+            <div role="group" aria-label="Seek backward">
+              <button type="button" id="btn-rewind" title="Rewind 10 seconds">
+                &#9194; Rewind 10s
+              </button>
+            </div>
 
-        <div class="theater-status-bar">
-          <p id="active-act-readout" class="status-readout">
-            Now Playing Act 01: Where the Paper Came From (auto-advances seamlessly through Act 06).
-          </p>
-          <a id="active-tour-link" href="./tour/#act01" class="inline-tour-link">
-            Inspect Act 01 Whiteboard in 3D →
-          </a>
-        </div>
+            <span role="separator" aria-orientation="vertical"></span>
 
-        <div id="acts-grid" class="chapter-grid" role="list" aria-label="6-Act lecture chapters"></div>
-      </div>
-    </section>
+            <div role="group" aria-label="Play, pause, and resume">
+              <button type="button" id="btn-play" class="primary">
+                &#9654; Play
+              </button>
+              <button type="button" id="btn-pause">
+                &#9208; Pause
+              </button>
+              <button type="button" id="btn-resume">
+                &#9654; Resume
+              </button>
+            </div>
 
-    <!-- High-School Senior Math Cheat Sheet Section -->
-    <section id="math-cheat-sheet" class="section cheat-sheet-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-eyebrow">Act 04 Worked Example • Zero PhD Jargon</p>
-            <h2 class="section-title">High-School Senior Math Cheat Sheet</h2>
+            <span role="separator" aria-orientation="vertical"></span>
+
+            <div role="group" aria-label="Seek forward">
+              <button type="button" id="btn-forward" title="Forward 10 seconds">
+                Forward 10s &#9193;
+              </button>
+            </div>
           </div>
-          <p class="cheat-formula-pill">
-            <code>Attention(Q, K, V) = softmax( Q · Kᵀ / √d_k ) × V</code>
-          </p>
+
+          <div class="time-readout" id="time-readout">00:00 / 15:57</div>
         </div>
 
-        <p class="lead-copy cheat-intro">
-          Sentence: <strong>“The animal didn’t cross the street because <em>it</em> was too tired.”</strong> Follow these four simple steps to see how math discovers that <strong>“it”</strong> means <strong>“animal”</strong> (not “street”).
+        <p id="transport-status" class="status-line" role="status" aria-live="polite">
+          Ready on Act 01. Use Play, Pause, Resume, Rewind 10s, Forward 10s, or jump to any Act or Animated Diagram below.
         </p>
 
-        <div class="cheat-grid">
-          <article class="cheat-card">
-            <div class="cheat-step-badge">Step 01</div>
-            <h3>Dot Product (Q · Kᵀ)</h3>
-            <p class="cheat-math">
-              <code>Q("it") = [2, 1]</code> • <code>K("animal") = [3, 1]</code><br />
-              <code>2(3) + 1(1) = 7</code> (High!) vs <code>street = 1</code>
-            </p>
-            <p class="cheat-desc">
-              Multiply matching pairs and add them up to score how strongly two words relate.
-            </p>
-          </article>
-
-          <article class="cheat-card">
-            <div class="cheat-step-badge">Step 02</div>
-            <h3>Scale by √d_k</h3>
-            <p class="cheat-math">
-              <code>d_k = 4 → √4 = 2</code><br />
-              <code>animal: 7 / 2 = 3.5</code> • <code>street: 1 / 2 = 0.5</code>
-            </p>
-            <p class="cheat-desc">
-              Dividing by the square root of vector length keeps large numbers calm so training stays stable.
-            </p>
-          </article>
-
-          <article class="cheat-card">
-            <div class="cheat-step-badge">Step 03</div>
-            <h3>Softmax %</h3>
-            <p class="cheat-math">
-              <code>animal: 78%</code> • <code>tired: 12%</code><br />
-              <code>street: 5%</code> • <code>others: 5%</code>
-            </p>
-            <p class="cheat-desc">
-              Raises <em>e</em> to each scaled score and divides by the sum, turning raw scores into clean 100% weights.
-            </p>
-          </article>
-
-          <article class="cheat-card">
-            <div class="cheat-step-badge">Step 04</div>
-            <h3>Weighted Sum × V</h3>
-            <p class="cheat-math">
-              <code>0.78×V(animal) + 0.12×V(tired) + 0.05×V(street)</code>
-            </p>
-            <p class="cheat-desc">
-              Blends each word’s Value vector by its percentage—turning “it” into context-rich “the tired animal”.
-            </p>
-          </article>
-        </div>
-
-        <!-- Clickable Preview Strip of All 6 Whiteboards -->
-        <div id="whiteboards" class="pano-strip-wrap">
-          <div class="section-head strip-head">
-            <div>
-              <p class="section-eyebrow">Interactive 3D Lecture Hall Whiteboards</p>
-              <h3 class="strip-title">Click Any Whiteboard to Walk Right Up to It in 3D</h3>
-            </div>
-            <a href="./tour/" class="btn-outline">Open Full 3D Lecture Hall →</a>
+        <div class="download-bar">
+          <div class="download-copy">
+            <strong>Full Single-File 1080p YouTube Master (382 MB) &amp; Transcripts:</strong> Ready for offline playback or direct YouTube upload.
           </div>
-          <div id="whiteboard-strip" class="pano-strip"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Companion Feature Showcase -->
-    <section id="companion" class="section companion-section">
-      <div class="container companion-grid">
-        <div class="prof-card">
-          <img
-            src="./assets/images/vince_portrait.jpg"
-            alt="Prof. Vince at the university whiteboard ready for interactive 3D exploration"
-            class="prof-photo"
-            loading="lazy"
-          />
-          <div class="prof-badge-row">
-            <span class="emerald-dot" aria-hidden="true"></span>
-            <span>Prof. Vince • Continuous 48 kHz Audio Bus &amp; Lip Sync</span>
+          <div class="download-links">
+            <a
+              class="doc-link primary"
+              href="https://github.com/vmaguireme-droid/attention-is-all-you-need-3d-lecture/releases/download/v2.0/Attention_Is_All_You_Need_Marcus_1080p_YOUTUBE.mp4"
+              target="_blank"
+              rel="noopener"
+            >Download Full 1080p MP4</a>
+            <a class="doc-link" href="./assets/docs/Attention_Is_All_You_Need_Marcus_1080p_YOUTUBE.srt" download>SRT Captions</a>
+            <a class="doc-link" href="./assets/docs/Attention_Is_All_You_Need_Marcus_1080p_YOUTUBE.vtt" download>WebVTT</a>
+            <a class="doc-link" href="./assets/docs/Attention_Is_All_You_Need_Marcus_YouTube_Metadata.md" target="_blank" rel="noopener">YouTube Notes</a>
           </div>
         </div>
+      </section>
 
-        <div class="companion-copy">
-          <p class="section-eyebrow">Interactive 3D Lecture Hall</p>
-          <h2 class="section-title">Press Space Anytime—Walk Right Up to the Math</h2>
-          <p class="lead-copy">
-            Launch our real-time Three.js university lecture hall. While Prof. Vince teaches at the front podium, a decoupled 48 kHz Master Audio Bus keeps his explanation flowing with zero pauses or dropouts as you explore.
-          </p>
+      <h2 class="chapters-head">Jump to Any Classroom Act (7 Acts • 104 Scenes)</h2>
+      <ul id="chapters-grid" class="chapters-grid"></ul>
 
-          <ul class="feature-list">
-            <li>
-              <strong>Press Space or Drag to Take Over:</strong> Walk straight up to the 3D whiteboard with WASD/Arrows and scroll to zoom onto any equation while Prof. Vince transitions into a live lip-synced picture-in-picture bubble.
-            </li>
-            <li>
-              <strong>Click Interactive Math Hotspots:</strong> Every whiteboard has 4 pinned hotspots directly over its diagrams and formulas—click any pin to glide up close and read the plain-English breakdown.
-            </li>
-            <li>
-              <strong>Press R to Resume Lecture:</strong> Hand camera control smoothly back to Prof. Vince without missing a single syllable.
-            </li>
-          </ul>
-
-          <div class="companion-actions">
-            <a href="./tour/" class="btn-primary">Walk Up to the 3D Whiteboard →</a>
-          </div>
-        </div>
-      </div>
-    </section>
+      <h2 class="chapters-head">Jump Directly to Key Animated Diagrams (9 Full-Screen Diagrams)</h2>
+      <ul id="diagrams-grid" class="chapters-grid"></ul>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>
-        <strong>Attention Is All You Need — High School 3D Lecture</strong> • Hosted by Prof. Vince • Powered by Three.js &amp; 48 kHz Master Audio.
-      </p>
-      <a href="./tour/">Open 3D Lecture Hall</a>
-    </div>
-  </footer>
+  <script>
+    const TOTAL_DURATION = 957.8;
 
-  <script type="module" src="./app.js"></script>
+    const ACTS = [
+      { id: 'act01', idx: 0, num: 'Act 01 • 0:04',  start: 0.000,   dur: 101.167, title: 'The Problem Statement', sub: 'Zero within-Act cuts • Sequential bottleneck & lost memory before 2017' },
+      { id: 'act02', idx: 1, num: 'Act 02 • 1:41',  start: 101.167, dur: 133.167, title: 'Solution Overview & Open Table', sub: 'Tokens, punctuation, and "horse" vs "street" attention spotlight' },
+      { id: 'act03', idx: 2, num: 'Act 03 • 3:54',  start: 234.334, dur: 108.625, title: 'Token Scorecards & Seat Stamps', sub: 'Trait vectors mapped into neighborhoods + bounded wave positions' },
+      { id: 'act04', idx: 3, num: 'Act 04 • 5:43',  start: 342.959, dur: 156.084, title: 'The Attention Math Breakdown', sub: 'Q, K, V -> Multiply & Add -> Divide -> Softmax 95%/5% Blend' },
+      { id: 'act05', idx: 4, num: 'Act 05 • 8:19',  start: 499.043, dur: 157.917, title: 'Spotlights & Triangular Staircase', sub: '8 Heads, LayerNorm + dedicated 4x4 Triangular Staircase guide' },
+      { id: 'act06', idx: 5, num: 'Act 06 • 10:57', start: 656.960, dur: 222.875, title: 'Neural Networks & Stacked AI Layers', sub: 'What a neural network is + 2 prompts climbing parallel layers' },
+      { id: 'act07', idx: 6, num: 'Act 07 • 14:40', start: 879.835, dur: 77.965,  title: 'Multimodal Transformers & Recap', sub: 'Images, sound & data on the Open Table + full classroom synthesis' },
+    ];
+
+    const DIAGRAMS = [
+      { idx: 0, offset: 41.21,  num: 'Act 01 • 0:41',  title: 'Old Queue vs. Open Table', sub: 'Sequential conveyor belt memory fade vs parallel comparison' },
+      { idx: 1, offset: 81.04,  num: 'Act 02 • 3:02',  title: '"Horse" vs. "Street" Spotlight', sub: 'Clue word "tired" -> "horse" shifting to "wide" -> "street"' },
+      { idx: 2, offset: 20.13,  num: 'Act 03 • 4:14',  title: '4-Trait Scorecards & Neighborhoods', sub: 'Trait bars building proximity clusters for quick math' },
+      { idx: 3, offset: 55.75,  num: 'Act 04 • 6:39',  title: 'Dot-Product Match Calculation', sub: 'Multiply matching traits -> sum totals (7 vs 1)' },
+      { idx: 3, offset: 109.62, num: 'Act 04 • 7:33',  title: 'Softmax 95% / 5% Meaning Blend', sub: 'Amplified winner blends Value cards into "The Tired Horse"' },
+      { idx: 4, offset: 73.96,  num: 'Act 05 • 9:33',  title: '★ Triangular Staircase Mask', sub: '4x4 checkerboard grid: green past vs red future lock (0.000%)' },
+      { idx: 5, offset: 12.00,  num: 'Act 06 • 11:09', title: '★ What Is a Neural Network?', sub: 'Stacked floors of adjustable math dials called weights (20% -> 92%)' },
+      { idx: 5, offset: 77.04,  num: 'Act 06 • 12:14', title: '★ 2 Prompts on the Open Table', sub: '"The horse..." & "Summarize this contract..." climbing parallel layers + KV Cache' },
+      { idx: 6, offset: 3.00,   num: 'Act 07 • 14:43', title: 'Unified Multimodal Open Table', sub: 'Image tiles, sound waves & text attended uniformly' },
+    ];
+
+    const video = document.getElementById('lecture-video');
+    const toolbar = document.getElementById('transport-toolbar');
+    const btnRewind = document.getElementById('btn-rewind');
+    const btnPlay = document.getElementById('btn-play');
+    const btnPause = document.getElementById('btn-pause');
+    const btnResume = document.getElementById('btn-resume');
+    const btnForward = document.getElementById('btn-forward');
+    const timeReadout = document.getElementById('time-readout');
+    const statusEl = document.getElementById('transport-status');
+    const chaptersGrid = document.getElementById('chapters-grid');
+    const diagramsGrid = document.getElementById('diagrams-grid');
+
+    let currentActIdx = 0;
+
+    function fmt(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function globalTime() {
+      const act = ACTS[currentActIdx];
+      return act.start + (video.currentTime || 0);
+    }
+
+    function updateUI() {
+      const gCur = Math.min(TOTAL_DURATION, globalTime());
+      timeReadout.textContent = `${fmt(gCur)} / ${fmt(TOTAL_DURATION)}`;
+      chapterButtons.forEach((b, i) => {
+        if (i === currentActIdx) b.setAttribute('aria-current', 'step');
+        else b.removeAttribute('aria-current');
+      });
+    }
+
+    function loadAct(idx, offsetSec, autoPlay, label) {
+      const targetIdx = Math.max(0, Math.min(ACTS.length - 1, idx));
+      const act = ACTS[targetIdx];
+      const clampedOffset = Math.max(0, Math.min(act.dur - 0.1, offsetSec || 0));
+
+      const applySeek = () => {
+        video.currentTime = clampedOffset;
+        updateUI();
+        if (autoPlay) void video.play().catch(() => {});
+      };
+
+      if (currentActIdx !== targetIdx || !video.getAttribute('src')) {
+        currentActIdx = targetIdx;
+        while (video.firstChild) video.removeChild(video.firstChild);
+        video.src = `./assets/film/${act.id}.mp4`;
+        const trk = document.createElement('track');
+        trk.kind = 'captions';
+        trk.src = `./assets/film/${act.id}.vtt`;
+        trk.srclang = 'en';
+        trk.label = 'English';
+        trk.default = true;
+        video.appendChild(trk);
+        video.addEventListener('loadedmetadata', applySeek, { once: true });
+        video.load();
+      } else {
+        applySeek();
+      }
+      if (label) statusEl.textContent = label;
+    }
+
+    function seekGlobal(targetSec, autoPlay) {
+      const t = Math.max(0, Math.min(TOTAL_DURATION - 0.1, targetSec));
+      let idx = 0;
+      for (let i = 0; i < ACTS.length; i++) {
+        if (t >= ACTS[i].start) idx = i;
+      }
+      const offset = t - ACTS[idx].start;
+      loadAct(idx, offset, autoPlay);
+    }
+
+    const chapterButtons = ACTS.map((act) => {
+      const li = document.createElement('li');
+      li.className = 'chapter-card';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.innerHTML = `<span class="ch-meta">${act.num}</span><span class="ch-title">${act.title}</span><span class="ch-sub">${act.sub}</span>`;
+      btn.addEventListener('click', () => {
+        const startOffset = act.idx === 0 ? 4.0 : 0.0;
+        loadAct(act.idx, startOffset, true, `Playing ${act.title}.`);
+      });
+      li.appendChild(btn);
+      chaptersGrid.appendChild(li);
+      return btn;
+    });
+
+    DIAGRAMS.forEach((diag) => {
+      const li = document.createElement('li');
+      li.className = 'chapter-card';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.innerHTML = `<span class="ch-meta">${diag.num}</span><span class="ch-title">${diag.title}</span><span class="ch-sub">${diag.sub}</span>`;
+      btn.addEventListener('click', () => {
+        loadAct(diag.idx, diag.offset, true, `Jumped to ${diag.title}.`);
+      });
+      li.appendChild(btn);
+      diagramsGrid.appendChild(li);
+    });
+
+    btnRewind.addEventListener('click', () => {
+      const target = Math.max(0, globalTime() - 10);
+      const wasPlaying = !video.paused;
+      seekGlobal(target, wasPlaying);
+      statusEl.textContent = `Rewound 10 seconds to ${fmt(target)}.`;
+    });
+
+    btnPlay.addEventListener('click', () => {
+      if (currentActIdx === ACTS.length - 1 && video.ended) {
+        loadAct(0, 0, true, 'Playing from start (Act 01).');
+      } else {
+        void video.play().catch(() => {});
+        statusEl.textContent = `Playing from ${fmt(globalTime())}.`;
+      }
+    });
+
+    btnPause.addEventListener('click', () => {
+      video.pause();
+      statusEl.textContent = `Paused at ${fmt(globalTime())}. Press Resume anytime to continue.`;
+    });
+
+    btnResume.addEventListener('click', () => {
+      void video.play().catch(() => {});
+      statusEl.textContent = `Resumed playback from ${fmt(globalTime())}.`;
+    });
+
+    btnForward.addEventListener('click', () => {
+      const target = Math.min(TOTAL_DURATION - 0.1, globalTime() + 10);
+      const wasPlaying = !video.paused;
+      seekGlobal(target, wasPlaying);
+      statusEl.textContent = `Skipped forward 10 seconds to ${fmt(target)}.`;
+    });
+
+    video.addEventListener('ended', () => {
+      if (currentActIdx < ACTS.length - 1) {
+        const nextAct = ACTS[currentActIdx + 1];
+        loadAct(nextAct.idx, 0, true, `Continuing seamlessly into ${nextAct.title}.`);
+      } else {
+        statusEl.textContent = 'Lecture complete. Click Play or choose any Act or Diagram below to rewatch.';
+      }
+    });
+
+    video.addEventListener('timeupdate', updateUI);
+
+    if (!('focusGroup' in HTMLElement.prototype)) {
+      const items = Array.from(toolbar.querySelectorAll('button'));
+      items.forEach((b, i) => { b.tabIndex = i === 0 ? 0 : -1; });
+      toolbar.addEventListener('focusin', ({ target }) => {
+        if (items.includes(target)) {
+          items.forEach((b) => { b.tabIndex = b === target ? 0 : -1; });
+        }
+      });
+      toolbar.addEventListener('keydown', (e) => {
+        const idx = items.indexOf(document.activeElement);
+        if (idx === -1) return;
+        const rtl = getComputedStyle(toolbar).direction === 'rtl';
+        let next = null;
+        if (e.key === 'ArrowRight') next = (idx + (rtl ? -1 : 1) + items.length) % items.length;
+        else if (e.key === 'ArrowLeft') next = (idx + (rtl ? 1 : -1) + items.length) % items.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = items.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          items[next].focus();
+        }
+      });
+    }
+
+    loadAct(0, 0, false);
+  </script>
 </body>
 </html>
