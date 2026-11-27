@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:09.950
+What if one single attention spotlight isn't enough? A sentence carries grammar, meaning, tone, and cause-and-effect all at the exact same time.
+
+00:00:10.250 --> 00:00:20.050
+That is why Google invented Multi-Head Attention: instead of one calculator, they run eight attention heads side by side in parallel!
+
+00:00:20.350 --> 00:00:30.150
+Head one tracks verbs to subjects, head two links pronouns like it to animal, and head three connects adjectives to nouns.
+
+00:00:30.450 --> 00:00:40.250
+Next, we glue all eight heads back together and pass them through a standard Feed-Forward neural network to polish each word.
+
+00:00:40.550 --> 00:00:50.350
+Notice the curved bypass arrows called Residual Connections—they act like express highway lanes so original word meanings never get lost.
+
+00:00:50.650 --> 00:01:00.450
+Layer Normalization then rescales every vector cleanly after each step, keeping hundreds of stacked layers stable during training.
+
+00:01:00.750 --> 00:01:10.550
+Google's original paper stacked six Encoder blocks on the left to read the input, and six Decoder blocks on the right to write.
+
+00:01:10.850 --> 00:01:20.650
+Inside the Decoder sits one clever trick called Masked Attention—we set future attention scores to negative infinity before Softmax!
+
+00:01:20.950 --> 00:01:30.750
+Because e to the negative infinity equals zero, the AI cannot cheat by peeking ahead at future words while practicing next-word prediction.
+
+00:01:31.050 --> 00:01:40.850
+Put all of those clean high school operations together, stack them deep, and you get the exact engine powering modern AI!

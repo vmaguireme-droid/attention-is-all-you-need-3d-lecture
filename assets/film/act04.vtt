@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:09.950
+Here is the centerpiece formula from page four: Attention of Q, K, V equals softmax of Q K-transpose over square root of d-k, times V.
+
+00:00:10.250 --> 00:00:20.050
+It looks intimidating, so let's break it into four easy steps using tiny numbers any high school senior can do mentally.
+
+00:00:20.350 --> 00:00:30.150
+Step one is Q times K-transpose—that is just the dot product! Multiply matching pairs and add them up to measure similarity.
+
+00:00:30.450 --> 00:00:40.250
+Suppose the word it has Query [2, 1] and animal has Key [3, 1]: two times three plus one times one equals seven!
+
+00:00:40.550 --> 00:00:50.350
+Meanwhile, street has Key [0, 1], giving a tiny score of one. High dot product means strong alignment; low means ignore.
+
+00:00:50.650 --> 00:01:00.450
+Step two: divide by the square root of d-k, the vector length. Here d-k is 4, so we divide our scores by two.
+
+00:01:00.750 --> 00:01:10.550
+Why divide? With huge vectors, raw dot products explode, making gradients vanish—dividing by square root of d-k keeps numbers calm.
+
+00:01:10.850 --> 00:01:20.650
+Step three is Softmax! It raises e to each score and divides by the total, turning scores into clean percentages adding to 100 percent.
+
+00:01:20.950 --> 00:01:30.750
+Step four: multiply each word's Value vector by its percentage weight and add them up—mostly animal, plus a hint of tired!
+
+00:01:31.050 --> 00:01:40.850
+That single weighted blend transforms the generic word it into a context-rich representation meaning the tired animal!

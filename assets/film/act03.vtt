@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:09.950
+Look at this famous sentence on the board: The animal didn't cross the street because it was too tired.
+
+00:00:10.250 --> 00:00:20.050
+As a human, you instantly know the word it refers to the animal, not the street—even though street sits closer!
+
+00:00:20.350 --> 00:00:30.150
+How do we teach math to discover that connection? Every word creates three vectors called Query, Key, and Value.
+
+00:00:30.450 --> 00:00:40.250
+Think of searching YouTube or a library: your search bar question is the Query—what am I looking for right now?
+
+00:00:40.550 --> 00:00:50.350
+Every book on the shelf wears a label on its spine—that is the Key, advertising what information this word holds.
+
+00:00:50.650 --> 00:01:00.450
+And inside the book sits the actual meaning you take home once you find a match—that is the Value vector.
+
+00:01:00.750 --> 00:01:10.550
+To make Q, K, and V, we multiply each word vector by three learned weight matrices: W-Q, W-K, and W-V.
+
+00:01:10.850 --> 00:01:20.650
+Don't let the word matrix scare you—it is just weighted averages adjusted automatically while the AI practices on billions of sentences.
+
+00:01:20.950 --> 00:01:30.750
+So when the word it asks its Query, it broadcasts across the whole sentence and tests how well it matches every Key.
+
+00:01:31.050 --> 00:01:40.850
+Now let's plug real, super-simple high school numbers into Google's exact Attention formula and watch the math light up!

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:09.950
+Step one is turning English words into math, because computers cannot multiply or add raw letters like the word king.
+
+00:00:10.250 --> 00:00:20.050
+We convert each word into a list of numbers called an embedding vector—just like plotting coordinates on your high school graph.
+
+00:00:20.350 --> 00:00:30.150
+In vector space, words with similar meanings live in the same neighborhood: king sits close to queen, and cat sits near dog.
+
+00:00:30.450 --> 00:00:40.250
+Better yet, vector arithmetic works like magic: take king, subtract man, add woman, and you land right next to queen.
+
+00:00:40.550 --> 00:00:50.350
+Wait—if the Transformer reads every word vector simultaneously, how does it tell the difference between dog bites man and man bites dog?
+
+00:00:50.650 --> 00:01:00.450
+Without word order, a sentence becomes a scrambled bag of words! That is why Google added Positional Encoding to every word.
+
+00:01:00.750 --> 00:01:10.550
+Remember sine and cosine waves from trigonometry? The Transformer uses smooth waves at different frequencies to stamp a unique address onto each slot.
+
+00:01:10.850 --> 00:01:20.650
+Position one gets one wave fingerprint, position two gets a slightly shifted fingerprint, and position fifty gets its own distinct pattern.
+
+00:01:20.950 --> 00:01:30.750
+We simply add that positional wave vector right onto the word's meaning vector—just regular element-by-element addition you already know.
+
+00:01:31.050 --> 00:01:40.850
+Now every word carries both what it means and exactly where it sits—ready for the heart of the paper: Self-Attention.

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attention Is All You Need — Explained for High School Seniors | Prof. Vince</title>
+  <meta
+    name="description"
+    content="Watch Prof. Vince explain the 2017 Google Transformer paper 'Attention Is All You Need' using plain high school math in a seamless 6-Act 1080p cinema lecture and interactive 3D lecture hall."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306080e'/%3E%3Crect x='5' y='7' width='22' height='14' rx='2' fill='none' stroke='%23e8be63' stroke-width='2'/%3E%3Cpath d='M9 14h14M13 11l-4 3 4 3M19 11l4 3-4 3M11 25h10' stroke='%235c9eff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#cinema" class="skip-link visually-hidden">Skip to full 10-minute whiteboard lecture</a>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M7 10h10" />
+            <circle cx="9" cy="10" r="1.4" fill="currentColor" />
+            <circle cx="15" cy="10" r="1.4" fill="currentColor" />
+            <path d="M8 20h8M12 16v4" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-eyebrow">Google 2017 • Transformer Math</span>
+          <span class="brand-name">Attention Is All You Need</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#cinema">6-Act Lecture</a>
+        <a href="#math-cheat-sheet">Math Cheat Sheet</a>
+        <a href="#whiteboards">6 Whiteboards</a>
+        <a href="./tour/" class="nav-cta">Walk Up to 3D Whiteboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-glow-left"></div>
+        <div class="hero-glow-right"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow-pill">10-Minute 3D Whiteboard Lecture with Prof. Vince</p>
+          <h1 class="hero-title">Attention Is All You Need — Explained for High School Seniors</h1>
+          <p class="hero-subtitle">
+            No PhD jargon required. Join Prof. Vince at the sunlit university whiteboard to unpack the 2017 Google paper that launched modern AI—using coordinates, sine waves, dot products, square roots, and percentages you already know.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#cinema" class="btn-primary">Watch Full 10-Min Lecture</a>
+            <a href="./tour/" class="btn-secondary">Walk Up to the 3D Whiteboard</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>Lecture Format</dt>
+              <dd>6 Seamless Acts • ~10 Minutes</dd>
+            </div>
+            <div>
+              <dt>Cinema Master</dt>
+              <dd>1080p • 48 kHz Stereo • Captions</dd>
+            </div>
+            <div>
+              <dt>3D Lecture Hall</dt>
+              <dd>Space Take-Over &amp; Formula Zoom</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual-stack">
+          <figure class="hero-board-card">
+            <img
+              src="./assets/whiteboards/whiteboard_act04.png"
+              alt="Act 4 whiteboard showing Attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V worked out with high school numbers"
+              class="hero-board-img"
+            />
+            <figcaption class="hero-board-cap">
+              <span class="cobalt-badge">Act 04 Preview</span>
+              <span>Worked High School Math Formula</span>
+            </figcaption>
+          </figure>
+
+          <figure class="hero-prof-badge">
+            <img
+              src="./assets/images/vince_portrait.jpg"
+              alt="Prof. Vince standing beside a sunlit university whiteboard"
+              class="hero-prof-img"
+            />
+            <figcaption class="hero-prof-meta">
+              <span class="emerald-dot" aria-hidden="true"></span>
+              <span>
+                <strong>Prof. Vince</strong>
+                <small>Host • 48 kHz Lip-Synced Lecture</small>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unified Seamless 6-Act 1080p Cinema Player -->
+    <section id="cinema" class="section cinema-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Unified Seamless 6-Act 1080p Player</p>
+            <h2 class="section-title">Watch the Full 10-Minute Lecture with Prof. Vince</h2>
+          </div>
+          <div class="download-group">
+            <a
+              id="btn-download-mp4"
+              href="./assets/film/act01.mp4"
+              download="Attention_Is_All_You_Need_Act01.mp4"
+              class="btn-outline"
+            >
+              Download Active Act MP4
+            </a>
+            <a
+              id="btn-download-vtt"
+              href="./assets/film/act01.vtt"
+              download="Attention_Is_All_You_Need_Act01.vtt"
+              class="btn-outline"
+            >
+              Active Captions (.vtt)
+            </a>
+          </div>
+        </div>
+
+        <div class="theater-frame">
+          <video
+            id="lecture-film"
+            class="theater-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="./assets/whiteboards/whiteboard_act01.png"
+          >
+            <source id="lecture-source" src="./assets/film/act01.mp4" type="video/mp4" />
+            <track
+              id="lecture-track"
+              kind="captions"
+              src="./assets/film/act01.vtt"
+              srclang="en"
+              label="English"
+              default
+            />
+            Your browser does not support HTML5 video playback.
+          </video>
+        </div>
+
+        <div class="theater-status-bar">
+          <p id="active-act-readout" class="status-readout">
+            Now Playing Act 01: Where the Paper Came From (auto-advances seamlessly through Act 06).
+          </p>
+          <a id="active-tour-link" href="./tour/#act01" class="inline-tour-link">
+            Inspect Act 01 Whiteboard in 3D →
+          </a>
+        </div>
+
+        <div id="acts-grid" class="chapter-grid" role="list" aria-label="6-Act lecture chapters"></div>
+      </div>
+    </section>
+
+    <!-- High-School Senior Math Cheat Sheet Section -->
+    <section id="math-cheat-sheet" class="section cheat-sheet-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Act 04 Worked Example • Zero PhD Jargon</p>
+            <h2 class="section-title">High-School Senior Math Cheat Sheet</h2>
+          </div>
+          <p class="cheat-formula-pill">
+            <code>Attention(Q, K, V) = softmax( Q · Kᵀ / √d_k ) × V</code>
+          </p>
+        </div>
+
+        <p class="lead-copy cheat-intro">
+          Sentence: <strong>“The animal didn’t cross the street because <em>it</em> was too tired.”</strong> Follow these four simple steps to see how math discovers that <strong>“it”</strong> means <strong>“animal”</strong> (not “street”).
+        </p>
+
+        <div class="cheat-grid">
+          <article class="cheat-card">
+            <div class="cheat-step-badge">Step 01</div>
+            <h3>Dot Product (Q · Kᵀ)</h3>
+            <p class="cheat-math">
+              <code>Q("it") = [2, 1]</code> • <code>K("animal") = [3, 1]</code><br />
+              <code>2(3) + 1(1) = 7</code> (High!) vs <code>street = 1</code>
+            </p>
+            <p class="cheat-desc">
+              Multiply matching pairs and add them up to score how strongly two words relate.
+            </p>
+          </article>
+
+          <article class="cheat-card">
+            <div class="cheat-step-badge">Step 02</div>
+            <h3>Scale by √d_k</h3>
+            <p class="cheat-math">
+              <code>d_k = 4 → √4 = 2</code><br />
+              <code>animal: 7 / 2 = 3.5</code> • <code>street: 1 / 2 = 0.5</code>
+            </p>
+            <p class="cheat-desc">
+              Dividing by the square root of vector length keeps large numbers calm so training stays stable.
+            </p>
+          </article>
+
+          <article class="cheat-card">
+            <div class="cheat-step-badge">Step 03</div>
+            <h3>Softmax %</h3>
+            <p class="cheat-math">
+              <code>animal: 78%</code> • <code>tired: 12%</code><br />
+              <code>street: 5%</code> • <code>others: 5%</code>
+            </p>
+            <p class="cheat-desc">
+              Raises <em>e</em> to each scaled score and divides by the sum, turning raw scores into clean 100% weights.
+            </p>
+          </article>
+
+          <article class="cheat-card">
+            <div class="cheat-step-badge">Step 04</div>
+            <h3>Weighted Sum × V</h3>
+            <p class="cheat-math">
+              <code>0.78×V(animal) + 0.12×V(tired) + 0.05×V(street)</code>
+            </p>
+            <p class="cheat-desc">
+              Blends each word’s Value vector by its percentage—turning “it” into context-rich “the tired animal”.
+            </p>
+          </article>
+        </div>
+
+        <!-- Clickable Preview Strip of All 6 Whiteboards -->
+        <div id="whiteboards" class="pano-strip-wrap">
+          <div class="section-head strip-head">
+            <div>
+              <p class="section-eyebrow">Interactive 3D Lecture Hall Whiteboards</p>
+              <h3 class="strip-title">Click Any Whiteboard to Walk Right Up to It in 3D</h3>
+            </div>
+            <a href="./tour/" class="btn-outline">Open Full 3D Lecture Hall →</a>
+          </div>
+          <div id="whiteboard-strip" class="pano-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Companion Feature Showcase -->
+    <section id="companion" class="section companion-section">
+      <div class="container companion-grid">
+        <div class="prof-card">
+          <img
+            src="./assets/images/vince_portrait.jpg"
+            alt="Prof. Vince at the university whiteboard ready for interactive 3D exploration"
+            class="prof-photo"
+            loading="lazy"
+          />
+          <div class="prof-badge-row">
+            <span class="emerald-dot" aria-hidden="true"></span>
+            <span>Prof. Vince • Continuous 48 kHz Audio Bus &amp; Lip Sync</span>
+          </div>
+        </div>
+
+        <div class="companion-copy">
+          <p class="section-eyebrow">Interactive 3D Lecture Hall</p>
+          <h2 class="section-title">Press Space Anytime—Walk Right Up to the Math</h2>
+          <p class="lead-copy">
+            Launch our real-time Three.js university lecture hall. While Prof. Vince teaches at the front podium, a decoupled 48 kHz Master Audio Bus keeps his explanation flowing with zero pauses or dropouts as you explore.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <strong>Press Space or Drag to Take Over:</strong> Walk straight up to the 3D whiteboard with WASD/Arrows and scroll to zoom onto any equation while Prof. Vince transitions into a live lip-synced picture-in-picture bubble.
+            </li>
+            <li>
+              <strong>Click Interactive Math Hotspots:</strong> Every whiteboard has 4 pinned hotspots directly over its diagrams and formulas—click any pin to glide up close and read the plain-English breakdown.
+            </li>
+            <li>
+              <strong>Press R to Resume Lecture:</strong> Hand camera control smoothly back to Prof. Vince without missing a single syllable.
+            </li>
+          </ul>
+
+          <div class="companion-actions">
+            <a href="./tour/" class="btn-primary">Walk Up to the 3D Whiteboard →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Attention Is All You Need — High School 3D Lecture</strong> • Hosted by Prof. Vince • Powered by Three.js &amp; 48 kHz Master Audio.
+      </p>
+      <a href="./tour/">Open 3D Lecture Hall</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
